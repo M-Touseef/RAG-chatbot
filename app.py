@@ -30,7 +30,7 @@ index = faiss.IndexFlatL2(dimension)
 index.add(np.array(embeddings))
 
 generator = pipeline(
-    "text2text-generation",
+    "text-generation",
     model="google/flan-t5-base"
 )
 
