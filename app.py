@@ -5,17 +5,8 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 from transformers import pipeline
 
-# Example dataset
-data = [
- {"question": "What is the height of a badminton net?",
-  "answer": "The badminton net height is 1.55 meters at the edges and 1.524 meters at the center."},
-
- {"question": "What is a smash in badminton?",
-  "answer": "A smash is a powerful overhead shot hit downward into the opponent's court."},
-
- {"question": "How many points are needed to win a badminton game?",
-  "answer": "A badminton game is played to 21 points. A player must win by at least 2 points."}
-]
+with open("badminton_dataset.jsonl") as f:
+    data = json.load(f)
 
 questions = [d["question"] for d in data]
 answers = [d["answer"] for d in data]
