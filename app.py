@@ -5,8 +5,9 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 from transformers import pipeline
 
-with open("badminton_dataset.jsonl") as f:
-    data = json.load(f)
+with open("badminton_dataset.json") as f:
+    for line in f:
+        data.append(json.loads(line))
 
 questions = [d["question"] for d in data]
 answers = [d["answer"] for d in data]
