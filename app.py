@@ -5,6 +5,7 @@ import numpy as np
 from sentence_transformers import SentenceTransformer
 from transformers import pipeline
 
+data = []  # initialize the list
 with open("badminton_dataset.jsonl") as f:
     for line in f:
         data.append(json.loads(line))
@@ -13,13 +14,12 @@ questions = [d["question"] for d in data]
 answers = [d["answer"] for d in data]
 
 embed_model = SentenceTransformer("all-MiniLM-L6-v2")
-
-embeddings = embed_model.encode(questions)
+embeddings = embed_model.encode(questions).astype('float32')
 
 dimension = embeddings.shape[1]
 
 index = faiss.IndexFlatL2(dimension)
-index.add(np.array(embeddings))
+index.add(embeddings)
 
 generator = pipeline(
     "text-generation",
@@ -27,9 +27,8 @@ generator = pipeline(
 )
 
 def chatbot(query):
-
-    query_embedding = embed_model.encode([query])
-    D, I = index.search(np.array(query_embedding), k=2)
+    query_embedding = embed_model.encode([query]).astype('float32')
+    D, I = index.search(query_embedding, k=2)
 
     context = ""
     for i in I[0]:
@@ -46,9 +45,7 @@ Question:
 """
 
     result = generator(prompt, max_length=150)[0]["generated_text"]
-
     return result
-
 
 demo = gr.Interface(
     fn=chatbot,
