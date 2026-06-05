@@ -1,6 +1,7 @@
-gradio
-sentence-transformers
-faiss-cpu
-transformers
-torch
-numpy
+gradio==6.9.0
+sentence-transformers>=3.3,<4
+faiss-cpu>=1.9,<2
+transformers>=4.46,<5
+torch>=2.2,<3
+numpy>=1.26,<2
+rank-bm25>=0.2.2,<1
